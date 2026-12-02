@@ -4,3 +4,6 @@ data/
 predictions/
 __pycache__/
 sim_000000
+density_images/
+velocity_slices/
+visualized_velocity_images/

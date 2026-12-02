@@ -262,25 +262,24 @@ def extract_simulation_slices(sim_folder, density_output_path, velocity_output_p
     for root, dirs, files in os.walk(sim_folder):
         for file in files:
             
-            # skip non .npz files
-            if not file.endswith(".npz"):
+            if not file.startswith ("velocity") or not file.endswith(".npz"):
                 continue
-            
-            # load data (to get z-dimension)
-            data = load_file(file, sim_folder)
-            
-            if file.startswith("density_"): # generate smoke images
-                for z in range(data.shape[2]):
-                    generate_smoke_image(file, z, sim_folder)
-            elif file.startswith("velocity_"): # extract velocity slices
-                for z in range(data.shape[2]):
-                    generate_2D_velocity_slice(file, z, sim_folder)
             else:
-                continue
+                # load data (to get z-dimension)
+                data = load_file(file, sim_folder)
+                
+                # if file.startswith("density_"): # generate smoke images
+                #     for z in range(data.shape[2]):
+                #         generate_smoke_image(file, z, sim_folder)
+                if file.startswith("velocity_"): # extract velocity slices
+                    #for z in range(data.shape[2]):
+                    generate_2D_velocity_slice(file, 50, sim_folder)
+                else:
+                    continue
             
             
 
-                    
+extract_simulation_slices(sim_folder, density_output_path, velocity_output_path)
             
             
 
