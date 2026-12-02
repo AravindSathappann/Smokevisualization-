@@ -1,0 +1,6 @@
+method,frames_evaluated,mean_frame_epe_px,improvement_pct_vs_original
+original,14,0.817967,0.000
+clahe,14,0.814718,0.397
+gaussian,14,0.828793,-1.324
+clahe_gaussian,14,0.827102,-1.117
+normalize,14,0.817967,0.000

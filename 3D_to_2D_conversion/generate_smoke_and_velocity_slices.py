@@ -13,17 +13,17 @@ import os
 ###########
 
 # path to locally downloaded sim folder
-sim_folder = folder = r"C:\Users\sirow\Documents\WPI Classes & Projects\_MQP\sim_000000_data\sim_000000_extracted\sim_000000"
+sim_folder = folder = r"C:\Users\ragha\Documents\MQP\Smokevisualization-\sim_000000"
 
 
 # Output folders (My, jess's, local path, for generating the images before uploading to git)
-density_output_path = r"C:\Users\sirow\Documents\WPI Classes & Projects\_MQP\Smokevisualization_Github\3D_to_2D_conversion\density_images"
+density_output_path = r"C:\Users\ragha\Documents\MQP\Smokevisualization-\3D_to_2D_conversion\density_images"
 os.makedirs(density_output_path, exist_ok=True)
 
-velocity_output_path = r"C:\Users\sirow\Documents\WPI Classes & Projects\_MQP\Smokevisualization_Github\3D_to_2D_conversion\velocity_slices"
+velocity_output_path = r"C:\Users\ragha\Documents\MQP\Smokevisualization-\3D_to_2D_conversion\velocity_slices"
 os.makedirs(velocity_output_path, exist_ok=True)
 
-velocity_image_path = r"C:\Users\sirow\Documents\WPI Classes & Projects\_MQP\Smokevisualization_Github\3D_to_2D_conversion\visualized_velocity_images"
+velocity_image_path = r"C:\Users\ragha\Documents\MQP\Smokevisualization-\3D_to_2D_conversion\visualized_velocity_images"
 os.makedirs(velocity_image_path, exist_ok=True)
 
 
