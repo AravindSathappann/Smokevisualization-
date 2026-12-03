@@ -12,7 +12,7 @@ import os
 # print("Matplotlib:", plt.matplotlib.__version__)
 # print("NumPy version:", np.__version__)
 
-folder = r"C:\Users\sirow\Documents\WPI Classes & Projects\_MQP\sim_000000_data\sim_000000_extracted\sim_000000"
+folder = r"data\sim_000000"
 ### TODO: DOWNLOAD sim_000000 FROM THIS LINK TO RUN THIS LOCALLY: ###
 #   https://dataserv.ub.tum.de/s/m1521788
 ### this path will be different depending on local device         ###
@@ -35,6 +35,8 @@ folder = r"C:\Users\sirow\Documents\WPI Classes & Projects\_MQP\sim_000000_data\
 ## file_name        : string - ex, "velocity_000102.npz" 
 ## sim_folder       : string - path to sim_folder - default is global folder variable 
 def load_file(file_name, sim_folder=folder):
+    print(sim_folder)
+    print(os.path.exists(sim_folder))
     # store path to velocity file
     path = None
     for root, dirs, files in os.walk(sim_folder):
@@ -42,6 +44,8 @@ def load_file(file_name, sim_folder=folder):
             path = os.path.join(root, file_name)
             break
     if path is None:
+        print(f"path: {path} not found")
+        print(f"{file_name} not found")
         raise FileNotFoundError(f"{file_name} not found")
     
     # load velocity file into numpy

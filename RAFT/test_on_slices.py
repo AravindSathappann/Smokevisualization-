@@ -8,8 +8,8 @@ test_dests = []
 raw_image_dests = []
 ground_truth_dests = []
 for i in range(102, 117):
-    raw_image_dests.append(f"../3D_to_2D_conversion/density_images/density_000{i}_Z50.png")
-    ground_truth_dests.append(f"../3D_to_2D_conversion/velocity_slices/velocity_000{i}_Z50.npz")
+    raw_image_dests.append(f"../3D_to_2D_conversion/sim_000000/density_images/density_000{i}_Z50.png")
+    ground_truth_dests.append(f"../3D_to_2D_conversion/sim_000000/velocity_slices/velocity_000{i}_Z50.npz")
     
 for i in range(1, len(raw_image_dests)):
     test_dests.append((raw_image_dests[i-1], raw_image_dests[i], ground_truth_dests[i]))
@@ -27,7 +27,7 @@ for i in range(1, len(raw_image_dests)):
 
 
 for i in range(len(test_dests)):
-    pred = test_raft.calculate_from_images(test_dests[i][0], test_dests[i][1], str(i))
+    pred = test_raft.calculate_from_images(test_dests[i][0], test_dests[i][1], str(i), "long_raft_epoch_47.pth")
     
     data = np.load(test_dests[i][2])
     ux = data["vx"] 
@@ -135,7 +135,7 @@ for i in range(len(test_dests)):
     fig.colorbar(q1, cax=cbar_ax, label='Velocity Magnitude (pixels/frame)')
 
     plt.tight_layout()
-    plt.savefig(f"comparison{i}.png", dpi=300)
+    plt.savefig(f"better_long_comparison{i}.png", dpi=300)
     
     
     # Valid pixels: at minimum, remove NaN/Inf values.

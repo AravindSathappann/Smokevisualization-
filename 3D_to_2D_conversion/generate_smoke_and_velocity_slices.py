@@ -13,17 +13,11 @@ import os
 ###########
 
 # path to locally downloaded sim folder
-sim_folder = folder = r"C:\Users\pierc\Desktop\WPI\MQP\Smokevisualization-\data\sim_000000"
+#sim_folder = "../data/sim_000000"
 
 
-# Output folders (My, jess's, local path, for generating the images before uploading to git)
-density_output_path = r"C:\Users\pierc\Desktop\WPI\MQP\Smokevisualization-\3D_to_2D_conversion\density_images"
-os.makedirs(density_output_path, exist_ok=True)
 
-velocity_output_path = r"C:\Users\pierc\Desktop\WPI\MQP\Smokevisualization-\3D_to_2D_conversion\velocity_slices"
-os.makedirs(velocity_output_path, exist_ok=True)
-
-velocity_image_path = r"C:\Users\pierc\Desktop\WPI\MQP\Smokevisualization-\3D_to_2D_conversion\visualized_velocity_images"
+velocity_image_path = "visualized_velocity_images"
 os.makedirs(velocity_image_path, exist_ok=True)
 
 
@@ -32,7 +26,7 @@ os.makedirs(velocity_image_path, exist_ok=True)
 ## density_file     : string - ex, "density_000102.npz" 
 ## z_index          : number - ex, 50
 ## sim_folder       : local path to sim folder
-def generate_smoke_image(density_file, z_index, sim_folder):
+def generate_smoke_image(density_file, z_index, sim_folder, output_path):
     # Load the density field
     density = load_file(density_file, sim_folder)
     #print(density_file, "Shape: ", density.shape)
@@ -44,7 +38,7 @@ def generate_smoke_image(density_file, z_index, sim_folder):
     ## make image name 
     ## ex - density_000102_Z50.png for Z = 50
     image_name = density_file.replace(".npz", f"_Z{z_index}.png")
-    image_path = os.path.join(density_output_path, image_name)
+    image_path = os.path.join(output_path, image_name)
     
     ## save image to folder
     plt.imsave(
@@ -63,7 +57,7 @@ def generate_smoke_image(density_file, z_index, sim_folder):
 ##      data = np.load("velocity_000102_Z50.npz")
 ##      vx = data["vx"]
 ##      vy = data["vy"]
-def generate_2D_velocity_slice(velocity_file, z_index, sim_folder):
+def generate_2D_velocity_slice(velocity_file, z_index, sim_folder, output_path):
     # Load the velocity field
     velocity = load_file(velocity_file, sim_folder)
 
@@ -77,7 +71,7 @@ def generate_2D_velocity_slice(velocity_file, z_index, sim_folder):
     ## make image name
     ## ex - velocity_000102_Z50 for Z= 50
     output_name = velocity_file.replace(".npz", f"_Z{z_index}.npz")
-    output_file = os.path.join(velocity_output_path, output_name)
+    output_file = os.path.join(output_path, output_name)
 
     # save 2D velocity field to folder
     np.savez(output_file, vx=vx.T, vy=vy.T)
@@ -155,36 +149,36 @@ def generate_velocity_image(velocity_file, z_index, max_vel, sim_folder):
 
 
 
-Z_Index = 50
-first_image_index = 102 # INCLUSIVE
-last_image_index = 117  # EXCLUSIVE
+# Z_Index = 50
+# first_image_index = 102 # INCLUSIVE
+# last_image_index = 117  # EXCLUSIVE
 
-# this was for velocity field visualization, not needed for just 2D velocity slices.
-global_max_vel = 0
-for x in range(first_image_index, last_image_index):
-    velocity_file_name = f"velocity_000{x}.npz"
-    velocity = load_file(velocity_file_name, sim_folder)
-    z_slice = get_velocity_z_slice(velocity, Z_Index)
+# # this was for velocity field visualization, not needed for just 2D velocity slices.
+# global_max_vel = 0
+# for x in range(first_image_index, last_image_index):
+#     velocity_file_name = f"velocity_000{x}.npz"
+#     velocity = load_file(velocity_file_name, sim_folder)
+#     z_slice = get_velocity_z_slice(velocity, Z_Index)
 
-    vx = z_slice[:, :, 0]
-    vy = z_slice[:, :, 1]
+#     vx = z_slice[:, :, 0]
+#     vy = z_slice[:, :, 1]
 
-    magnitude = np.sqrt(vx**2 + vy**2)
-    global_max_vel = max(global_max_vel, np.max(magnitude))
+#     magnitude = np.sqrt(vx**2 + vy**2)
+#     global_max_vel = max(global_max_vel, np.max(magnitude))
 
 
-#############################################################################
-## LOOP TO GENERATE SMOKE IMAGES, VELOCITY FIELD DATA, AND VELOCITY IMAGES ##
-#############################################################################
-for x in range(first_image_index, last_image_index):
-    density_file_name = f"density_000{x}.npz"
-    generate_smoke_image(density_file_name, Z_Index, sim_folder)
+# #############################################################################
+# ## LOOP TO GENERATE SMOKE IMAGES, VELOCITY FIELD DATA, AND VELOCITY IMAGES ##
+# #############################################################################
+# for x in range(first_image_index, last_image_index):
+#     density_file_name = f"density_000{x}.npz"
+#     generate_smoke_image(density_file_name, Z_Index, sim_folder)
     
-    velocity_file_name = f"velocity_000{x}.npz"
-    generate_2D_velocity_slice(velocity_file_name, Z_Index, sim_folder)
+#     velocity_file_name = f"velocity_000{x}.npz"
+#     generate_2D_velocity_slice(velocity_file_name, Z_Index, sim_folder)
     
-    # this was just for the velocity field animation for 11/11's meeting
-    #generate_velocity_image(velocity_file_name, Z_Index, global_max_vel)
+#     # this was just for the velocity field animation for 11/11's meeting
+#     #generate_velocity_image(velocity_file_name, Z_Index, global_max_vel)
 
 
 
@@ -262,24 +256,24 @@ def extract_simulation_slices(sim_folder, density_output_path, velocity_output_p
     for root, dirs, files in os.walk(sim_folder):
         for file in files:
             
-            if not file.startswith ("velocity") or not file.endswith(".npz"):
-                continue
-            else:
+            if (file.startswith ("velocity") and file.endswith(".npz")) or (file.startswith("density") and file.endswith(".npz")):
                 # load data (to get z-dimension)
+                #print(file)
                 data = load_file(file, sim_folder)
                 
-                # if file.startswith("density_"): # generate smoke images
-                #     for z in range(data.shape[2]):
-                #         generate_smoke_image(file, z, sim_folder)
+                if file.startswith("density_"): # generate smoke images
+                    for z in range(data.shape[2]):
+                        generate_smoke_image(file, z, sim_folder, density_output_path)
                 if file.startswith("velocity_"): # extract velocity slices
-                    #for z in range(data.shape[2]):
-                    generate_2D_velocity_slice(file, 50, sim_folder)
+                    for z in range(data.shape[2]):
+                        generate_2D_velocity_slice(file, z, sim_folder, velocity_output_path)
                 else:
                     continue
             
             
-
-extract_simulation_slices(sim_folder, density_output_path, velocity_output_path)
+for i in range(6):
+    print(f"Slicing sim folder {i}")
+    extract_simulation_slices(f"../data/sim_00000{i}", f"sim_00000{i}/density_images", f"sim_00000{i}/velocity_slices")
             
             
 

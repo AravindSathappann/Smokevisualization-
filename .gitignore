@@ -6,3 +6,8 @@ __pycache__/
 density_images/
 velocity_slices/
 visualized_velocity_images/
+plots/
+slice_comparisons/
+models/
+sliced_data/
+training_dataset/

@@ -38,15 +38,18 @@ def pad_to_multiple_of_8(img):
     padded = F.pad(img, (0, pad_x, 0, pad_y), mode = "replicate")
     return padded, h, w
 
-def calculate_from_images(img1_path, img2_path, destination):
+def calculate_from_images(img1_path, img2_path, destination, model_dest = None):
     device = "cuda" if torch.cuda.is_available() else "cpu"
+    transforms = Raft_Large_Weights.DEFAULT.transforms()
+    model = raft_large(weights=Raft_Large_Weights.DEFAULT)
+    if model_dest:
+        checkpoint = torch.load(
+        f"models/{model_dest}",
+        map_location=device,
+        weights_only=True)
+        model.load_state_dict(checkpoint["model_state_dict"])
     
-    weights = Raft_Large_Weights.DEFAULT
-
-    model = raft_large(weights=weights)
-
     model = model.to(device)
-
     model.eval()
 
     print("reading images!")
@@ -84,8 +87,6 @@ def calculate_from_images(img1_path, img2_path, destination):
         quit()
     #ensure dimensions are divisible by 8
     print("transforming weights!")
-    transforms = weights.transforms()
-
     img1, img2 = transforms(img1, img2)
 
     print("predicting!")
@@ -112,7 +113,7 @@ def calculate_from_images(img1_path, img2_path, destination):
         plt.title("RAFT Optical Flow Prediction")
         plt.axis("off")
 
-        plt.savefig(f"{destination}_predicted.png")
+        plt.savefig(f"{destination}/predicted_from_{model_dest}.png")
         
         return pred
 
@@ -226,7 +227,7 @@ def test_predictions(truth_path, img1_path, img2_path, destination):
     
     
     
-# t_path1 = "data/springer/spring/train/0001/flow_FW_left/flow_FW_left_0001.flo5"
+# t_path1 = "../3D_to_2D_conversion/sim_000000/velocity_slices/"
 # i_path1 = "data/springer/spring/train/0001/frame_left/frame_left_0001.png"
 # i_path2 = "data/springer/spring/train/0001/frame_left/frame_left_0002.png"
 # test_predictions(t_path1, i_path1, i_path2, "")
