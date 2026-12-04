@@ -13,15 +13,7 @@ import os
 ###########
 
 # path to locally downloaded sim folder
-#sim_folder = "../data/sim_000000"
-
-
-
-velocity_image_path = "visualized_velocity_images"
-os.makedirs(velocity_image_path, exist_ok=True)
-
-
-
+velocity_image_path = "velocity_images"
 ## generates a smoke image from a density_file in sim_000000 at a given Z-index
 ## density_file     : string - ex, "density_000102.npz" 
 ## z_index          : number - ex, 50
