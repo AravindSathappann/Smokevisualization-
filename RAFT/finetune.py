@@ -202,7 +202,7 @@ for epoch in range(epochs):
         f"Epoch {epoch+1}: "
         f"Average Loss = {epoch_loss:.6f}"
     )
-    if epoch % 5 == 0:
+    if epoch % 5 == 0 or epoch == epochs-1:
         # Save checkpoint
         torch.save({
             "epoch": epoch + 1,
