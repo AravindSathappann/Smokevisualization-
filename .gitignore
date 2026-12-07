@@ -3,6 +3,7 @@ raftEnv/
 data/
 predictions/
 __pycache__/
+*.pyc
 sim_000000
 density_images/
 velocity_slices/

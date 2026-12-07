@@ -12,7 +12,12 @@ import os
 # print("Matplotlib:", plt.matplotlib.__version__)
 # print("NumPy version:", np.__version__)
 
-folder = r"data\sim_000000"
+#folder = r"data\sim_000000"
+
+# Jess's local path
+folder = r'C:\Users\sirow\Documents\WPI Classes & Projects\_MQP\Smokevisualization_Github\3D_to_2D_conversion\sliced_data\sim_000000'
+#print(os.path.exists(folder))
+
 ### TODO: DOWNLOAD sim_000000 FROM THIS LINK TO RUN THIS LOCALLY: ###
 #   https://dataserv.ub.tum.de/s/m1521788
 ### this path will be different depending on local device         ###
@@ -34,7 +39,7 @@ folder = r"data\sim_000000"
 ##   depends on what the folder variable at the top leads to
 ## file_name        : string - ex, "velocity_000102.npz" 
 ## sim_folder       : string - path to sim_folder - default is global folder variable 
-def load_file(file_name, sim_folder=folder):
+def load_file(file_name, sim_folder):
     print(sim_folder)
     print(os.path.exists(sim_folder))
     # store path to velocity file
