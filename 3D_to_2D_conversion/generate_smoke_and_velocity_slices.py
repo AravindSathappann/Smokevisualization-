@@ -157,7 +157,7 @@ def generate_velocity_image(velocity_file, z_index, max_vel, sim_folder):
 # extracts smoke/velocity slices in a given range, from a given sim folder path, at a given z-index 
 def extract_small_subset(sim_folder, z_index=50, 
                          first_frame=102, #inclusive
-                         last_frame=107): #exclusive
+                         last_frame=117): #exclusive
     # make output paths
     density_output_path = os.path.join(sim_folder, "density_images")
     velocity_output_path = os.path.join(sim_folder, "velocity_slices")
@@ -208,10 +208,10 @@ def extract_multiple_sim_folders(first_sim=0, last_sim=6):
        
 
 
-# Extract a small subset from one simulation
-# extract_small_subset(DATA_ROOT, z_index=50, first_frame=102, last_frame=107)
+# ~ Extract a small subset from one simulation
+# extract_small_subset(DATA_ROOT, z_index=50, first_frame=102, last_frame=117)
 
-# Final check that dimensions match. And they did: Density image shape: (178, 100, 4) #Vx shape: (178, 100) #Vy shape: (178, 100)
+# ~ Final check that dimensions match. And they did: Density image shape: (178, 100, 4) #Vx shape: (178, 100) #Vy shape: (178, 100)
 # from PIL import Image
 # import numpy as np
 # import os
@@ -223,7 +223,7 @@ def extract_multiple_sim_folders(first_sim=0, last_sim=6):
 # print("Vx shape:", velocity["vx"].shape)
 # print("Vy shape:", velocity["vy"].shape)
 
-# Extract all frames and Z-slices from multiple simulations
+# ~ Extract all frames and Z-slices from multiple simulations
 # extract_multiple_sim_folders(first_sim=0, last_sim=6)
 
 
