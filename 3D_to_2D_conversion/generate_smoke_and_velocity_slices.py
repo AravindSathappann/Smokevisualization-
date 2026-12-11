@@ -177,9 +177,9 @@ def extract_small_subset(sim_folder, z_index=50,
 
 # extracts all z-slices (as in, generates smoke images & 2D velocity fields) for all density & velocity files in a given path to a downloaded, extracted sim_folder
 # sim_folder        : local path to sim folder
-def extract_sim_folder_slices(sim_folder):
-    density_output_path = os.path.join(sim_folder, "density_images")
-    velocity_output_path = os.path.join(sim_folder, "velocity_slices")
+def extract_sim_folder_slices(sim_folder, sliced_location):
+    density_output_path = os.path.join(sliced_location, "density_images")
+    velocity_output_path = os.path.join(sliced_location, "velocity_slices")
     os.makedirs(density_output_path, exist_ok=True)
     os.makedirs(velocity_output_path, exist_ok=True)
     
@@ -198,12 +198,12 @@ def extract_sim_folder_slices(sim_folder):
 
 
 # extracts smoke/velocity slices for all z values for all files for a range of locally downloaded sim folders.
-def extract_multiple_sim_folders(first_sim=0, last_sim=6): 
+def extract_multiple_sim_folders(first_sim=10, last_sim=11): 
     for i in range(first_sim, last_sim): #inclusive, exclusive for range
         print(f"Slicing sim folder {i}")
 
-        folder = f"../sliced_data/sim_{i:06d}"
-        extract_sim_folder_slices(sim_folder=folder)
+        folder = f"../data/sim_{i:06d}"
+        extract_sim_folder_slices(sim_folder=folder, sliced_location=f"sliced_data/sim_{i:06d}")
          
        
 
@@ -226,6 +226,7 @@ def extract_multiple_sim_folders(first_sim=0, last_sim=6):
 # ~ Extract all frames and Z-slices from multiple simulations
 # extract_multiple_sim_folders(first_sim=0, last_sim=6)
 
+extract_multiple_sim_folders()
 
 
 
