@@ -13,3 +13,7 @@ slice_comparisons/
 models/
 sliced_data/
 training_dataset/
+.vscode/
+RAFT/NEPE_Plot_*.png
+RAFT/Pred_vs_GT_*.png
+RAFT/Velocity_Residuals_*.png
