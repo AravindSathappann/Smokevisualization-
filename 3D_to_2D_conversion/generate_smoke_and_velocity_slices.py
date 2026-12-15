@@ -226,10 +226,21 @@ def extract_multiple_sim_folders(first_sim=10, last_sim=11):
 # ~ Extract all frames and Z-slices from multiple simulations
 # extract_multiple_sim_folders(first_sim=0, last_sim=6)
 
-extract_multiple_sim_folders()
+# extract_multiple_sim_folders()
 
 
+# Generated figures for B-term report:
+# ------------------------------------
+# extract_small_subset(DATA_ROOT, z_index=50,
+#                      first_frame=102, last_frame=104)
 
+# velocity = load_file("velocity_000103.npz", DATA_ROOT)
+# z_slice = get_velocity_z_slice(velocity, 50)
+# max_vel = np.max(np.sqrt(z_slice[:, :, 0]**2 +
+#                          z_slice[:, :, 1]**2))
+
+# generate_velocity_image("velocity_000103.npz", 50,
+#                         max_vel, DATA_ROOT)
 
 
 
