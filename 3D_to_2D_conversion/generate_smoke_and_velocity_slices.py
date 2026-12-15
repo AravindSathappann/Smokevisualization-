@@ -198,7 +198,7 @@ def extract_sim_folder_slices(sim_folder, sliced_location):
 
 
 # extracts smoke/velocity slices for all z values for all files for a range of locally downloaded sim folders.
-def extract_multiple_sim_folders(first_sim=10, last_sim=11): 
+def extract_multiple_sim_folders(first_sim=11, last_sim=28): 
     for i in range(first_sim, last_sim): #inclusive, exclusive for range
         print(f"Slicing sim folder {i}")
 

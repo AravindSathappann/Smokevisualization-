@@ -5,7 +5,7 @@
 #SBATCH --gres=gpu:1
 #SBATCH -C A30
 #SBATCH -t 48:00:00
-#SBATCH --mem 32G
+#SBATCH --mem 64G
 #SBATCH --job-name="P3"
 # Load Conda
 module load miniconda3

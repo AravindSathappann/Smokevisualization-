@@ -6,7 +6,7 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent
 #sample a random batch from or sim folders
 TESTING_FOLDERS = [0]
-TRAINING_FOLDERS = [1, 2, 3, 4, 5]
+TRAINING_FOLDERS = list(range(1, 26))
 
 def preproccess_image(image_path):
     img = Image.open(image_path)
@@ -24,7 +24,7 @@ def load_npz(flow_path):
     uy = data["vy"] 
     return np.stack((ux, uy), axis=0)
 
-def load_samples_for_training(z_min = 45, z_max = 60, t_min = 30, t_max = 100, sim_folders = TRAINING_FOLDERS):       
+def load_samples_for_training(z_min = 40, z_max = 65, t_min = 20, t_max = 150, sim_folders = TRAINING_FOLDERS):       
     if(t_max <= t_min):
         print("input error!, t_max must be greater than t_min")
         return
@@ -76,8 +76,7 @@ def load_samples_for_training(z_min = 45, z_max = 60, t_min = 30, t_max = 100, s
     t0_images.flush()
     t1_images.flush()
     flows.flush()       
-                
-                
+                     
 #load_samples_for_training()
 
 

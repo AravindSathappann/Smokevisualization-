@@ -48,7 +48,7 @@ def pad_to_multiple_of_8_img(img):
 class ScalarFlowDataset(Dataset):
     
     def __init__(self, t0_path, t1_path, flow_path, weights, kfold_folds = None):
-        self.scale = 4
+        self.scale = 8
         self.weights = weights
         self.fold = 0
         self.fold_count = kfold_folds
@@ -180,7 +180,7 @@ def save_metrics(filename, fold, epoch, phase, metrics):
     
     
 
-def train(epochs = 10, kfolds = 5, run_name = "higher_alpha_finetuning_results"):
+def train(epochs = 30, kfolds = 5, skip_kfold = True, run_name = "higher_res_finetuning_results"):
     
     device = "cuda" if torch.cuda.is_available() else "cpu"
     weights = Raft_Large_Weights.DEFAULT
@@ -192,6 +192,9 @@ def train(epochs = 10, kfolds = 5, run_name = "higher_alpha_finetuning_results")
             weights,
             kfolds
         )   
+    
+    if skip_kfold:# just split into one set of training and testing
+        kfolds = 1
     
     for k in range(kfolds):
 
@@ -212,7 +215,7 @@ def train(epochs = 10, kfolds = 5, run_name = "higher_alpha_finetuning_results")
             dataset.set_fold_config(k, True)
             loader = DataLoader(
                     dataset,
-                    batch_size=4,
+                    batch_size=1,
                     shuffle=True,
                     num_workers=4,
                     pin_memory=True,
@@ -343,15 +346,15 @@ def train(epochs = 10, kfolds = 5, run_name = "higher_alpha_finetuning_results")
             save_metrics(run_name, k, epoch, "validation", validation_metrics)
             print(validation_metrics)
             
-            if epoch % 5 == 0 or epoch == epochs-1:
-                # Save checkpoint
-                torch.save({
-                    "fold: ": k,
-                    "epoch": epoch + 1,
-                    "model_state_dict": model.state_dict(),
-                    "optimizer_state_dict": optimizer.state_dict(),
-                    "loss": epoch_loss
-                }, f"models/high_alpha_epoch_{epoch+1}_fold_{k}.pth")
+            
+            # Save checkpoint
+            torch.save({
+                "fold: ": k,
+                "epoch": epoch + 1,
+                "model_state_dict": model.state_dict(),
+                "optimizer_state_dict": optimizer.state_dict(),
+                "loss": epoch_loss
+            }, f"models/high_res_epoch{epoch+1}.pth")
 
 
 train()

@@ -3,7 +3,7 @@ import matplotlib.pyplot as plt
 import os
 
 # Load CSV
-csv_path = "higher_alpha_finetuning_results"
+csv_path = "big2_finetuning_results"
 df = pd.read_csv(csv_path)
 
 os.makedirs("results", exist_ok=True)
