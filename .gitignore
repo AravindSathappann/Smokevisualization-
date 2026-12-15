@@ -17,3 +17,4 @@ training_dataset/
 RAFT/NEPE_Plot_*.png
 RAFT/Pred_vs_GT_*.png
 RAFT/Velocity_Residuals_*.png
+**/alignment_experiment/
