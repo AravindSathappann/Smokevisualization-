@@ -6,7 +6,6 @@ import os
 
 # Extract a 2D slice using either spatial convention
 def extract_slice(data, slice_index, component, convention):
-
     if convention == "XYZ":
         return data[:, :, slice_index, component].T
 
